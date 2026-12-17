@@ -102,13 +102,15 @@
 
 \begin{center}
 \vspace{-1.2\baselineskip}
-\footnotesize First version: December 13, 2026. This version: December 13, 2026.
+\footnotesize$\vphantom{1}$First version: December 13, 2026.\footnotemark\quad This version: December 17, 2026.
 \end{center}
 \vspace{0.5\baselineskip}
 
 \begin{abstract}
-We prove the Morton--Silverman (1994) uniform boundedness conjecture effectively for arbitrary degree-$d$ ($d \ge 2$) endomorphisms of the projective plane $\PP^2$ over number fields of bounded degree $[K:\QQ] \le D$, building on the effective bounded-degree form of Vojta's conjecture of OpenAI (2026). More generally, for fixed map degree $d \ge 2$ and bounded number-field degree $D \ge 1$ across every dimension $N \ge 1$, we establish effective uniform dynamical non-density for arbitrary endomorphisms of $\PP^N$---with no polynomial, split, or triangular restriction---and deduce Silverman's uniform dynamical Lang conjecture for all Zariski-dense orbits in every dimension, together with uniform preperiodic boundedness outside bounded-depth preimages of higher-dimensional periodic cycles. On $\PP^2$, genus-$1$ periodic curves reduce directly to our one-dimensional bound via degree-$4$ Latt\`es quotients, keeping the proof self-contained and effective without invoking Merel's uniform torsion theorem. The proof combines Ding-properness on $(\PP^N, \omega_{\mathrm{FS}})$ modulo $\PGL_{N+1}(\CC)$ with an $\SL_{N+1}$-invariant bracket integral, a vertical log-discrepancy inequality, and a finite algebraic certificate search.
+We prove the Morton--Silverman (1994) uniform boundedness conjecture effectively for arbitrary degree-$d$ ($d \ge 2$) endomorphisms of the projective plane $\PP^2$ over number fields of bounded degree $[K:\QQ] \le D$, building on the effective bounded-degree form of Vojta's conjecture of OpenAI (2026). More generally, for fixed map degree $d \ge 2$ and bounded number-field degree $D \ge 1$ across every dimension $N \ge 1$, we establish effective uniform dynamical non-density for arbitrary endomorphisms of $\PP^N$---with no polynomial, split, or triangular restriction---and deduce Silverman's uniform dynamical Lang conjecture for all Zariski-dense orbits in every dimension, together with uniform preperiodic boundedness outside bounded-depth preimages of higher-dimensional periodic cycles. On $\PP^2$, genus-$1$ periodic curves reduce directly to our one-dimensional bound via degree-$4$ Latt\`es quotients, keeping the proof self-contained and effective without invoking Merel's uniform torsion theorem. The proof combines Ding-properness on $(\PP^N, \omega_{\mathrm{FS}})$ modulo $\PGL_{N+1}(\CC)$ with an $\SL_{N+1}$-invariant bracket integral, a vertical log-discrepancy inequality, and a finite algebraic certificate search. Elementary steps of the proofs are verified in Lean.\footnotemark
 \end{abstract}
+\footnotetext[1]{First published on Zenodo on 2026-12-13 at 13:44 UTC (\url{https://doi.org/10.5281/zenodo.25156016}).}
+\footnotetext[2]{Selected algebraic and arithmetic steps of this paper are formalized in Lean~4 using zero custom axioms, checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32; Lean source: \url{https://github.com/david44hello/paper_morton-silverman-projective-plane-dynamical-lang/tree/v2.01/lean} (Details: the compared theorem bounds the stabilization of pullback ideals uniformly and, given the containment of Theorem~\ref{thm:nondensity}, yields the canonical-height lower bound of Theorem~\ref{thm:lang}(2) for every escaping orbit; supporting proofs cover the height lemmas of Section~\ref{sec:prelim}, the frame and interpolation steps of Section~\ref{sec:frames}, the block-avoidance step of Section~\ref{sec:amp}, the stabilization, cycle, and Latt\`es steps of Section~\ref{sec:plane}, Corollary~\ref{cor:torsion} as a reduction to a preperiodic bound, the sharpness family of Remark~\ref{rem:counterexample}, and deductions of Theorems~\ref{thm:nondensity}, \ref{thm:preper}, and~\ref{thm:plane} from explicit hypotheses packaging the remaining analytic, birational, and geometric steps; the K\"ahler-analytic estimates of Section~\ref{sec:analytic}, the log-resolution and Vojta inputs of Section~\ref{sec:logdisc}, the effective Northcott estimates of Appendix~\ref{app:effective}, and uniformity of the constants in $f$ and $K$ remain outside the formalization.)}
 
 \section{Introduction}
 
@@ -129,25 +131,21 @@ Until now, uniform bounds toward these conjectures stopped at dimension $N = 1$ 
     opencell/.style={rounded corners=3pt, fill=white, draw=black!52, dashed, line width=0.80pt},
     rowlbl/.style={anchor=east, align=right, font=\footnotesize, text=black!88}
 ]
-% ===== TOP PANEL: BEFORE THIS PAPER (1994--2026) =====
 \begin{scope}[yshift=7.30cm]
   \draw[black!32, rounded corners=4pt, fill=white, line width=0.75pt] (-0.35, -0.22) rectangle (21.25, 5.90);
   \fill[black!7!white, rounded corners=2.5pt] (-0.15, 5.22) rectangle (21.05, 5.74);
   \node[anchor=west, font=\bfseries\small, text=black!88] at (0.08, 5.48)
     {(a) BEFORE THIS PAPER (1994--2026): Uniform bounds for arbitrary varying $f \in \End_d^N$, $[K:\QQ] \le D$};
 
-  % Column headers
   \node[font=\footnotesize\bfseries, text=black!85] at (6.65, 4.94) {$N = 1$ ($\PP^1$)};
   \node[font=\footnotesize\bfseries, text=black!85] at (10.77, 4.94) {$N = 2$ ($\PP^2$, plane)};
   \node[font=\footnotesize\bfseries, text=black!85] at (14.89, 4.94) {$N = 3$ ($\PP^3$)};
   \node[font=\footnotesize\bfseries, text=black!85] at (19.01, 4.94) {$N \ge 4$ ($\PP^N$)};
 
-  % Row labels (exact same y coordinates in BEFORE and AFTER)
   \node[rowlbl] at (4.45, 3.95) {\textbf{Dynamical Lang}\\Zariski-dense ($\hh_f > c'M$)};
   \node[rowlbl] at (4.45, 2.35) {\textbf{Small-Height Non-Density}\\trapped in $W \subsetneq \PP^N$};
   \node[rowlbl] at (4.45, 0.75) {\textbf{Morton--Silverman}\\$\#\PrePer(f,\PP^N(K)) \le B$};
 
-  % Row 1 (y = 3.24..4.66)
   \draw[priorcell] (4.70, 3.24) rectangle (8.60, 4.66);
   \node[align=center, font=\scriptsize, text=green!25!black] at (6.65, 3.95) {\textbf{PROVED}\\\cite{Loo21,WP26} ($\PP^1$)};
   \foreach \xleft/\xc/\note in {8.82/10.77/{arbitrary $f \in \End_d^2$}, 12.94/14.89/{arbitrary $f \in \End_d^3$}, 17.06/19.01/{arbitrary $f \in \End_d^N$}} {
@@ -155,7 +153,6 @@ Until now, uniform bounds toward these conjectures stopped at dimension $N = 1$ 
     \node[align=center, font=\scriptsize, text=black!68] at (\xc, 3.95) {\textbf{OPEN}\\\note};
   }
 
-  % Row 2 (y = 1.64..3.06)
   \draw[priorcell] (4.70, 1.64) rectangle (8.60, 3.06);
   \node[align=center, font=\scriptsize, text=green!25!black] at (6.65, 2.35) {\textbf{PROVED}\\\cite{Loo21,WP26} ($\PP^1$)};
   \foreach \xleft/\xc in {8.82/10.77, 12.94/14.89, 17.06/19.01} {
@@ -163,7 +160,6 @@ Until now, uniform bounds toward these conjectures stopped at dimension $N = 1$ 
     \node[align=center, font=\scriptsize, text=black!68] at (\xc, 2.35) {\textbf{OPEN}\\fixed $f$ only \cite{Yap24}};
   }
 
-  % Row 3 (y = 0.04..1.46)
   \draw[priorcell] (4.70, 0.04) rectangle (8.60, 1.46);
   \node[align=center, font=\scriptsize, text=green!25!black] at (6.65, 0.75) {\textbf{PROVED}\\\cite{Loo21,WP26} ($\PP^1$)};
   \draw[opencell] (8.82, 0.04) rectangle (12.72, 1.46);
@@ -174,7 +170,6 @@ Until now, uniform bounds toward these conjectures stopped at dimension $N = 1$ 
   }
 \end{scope}
 
-% ===== SHARED LEGEND STRIP BETWEEN BEFORE AND AFTER =====
 \begin{scope}[yshift=6.22cm]
   \draw[black!22, rounded corners=3pt, fill=black!2!white, line width=0.60pt] (-0.35, 0.00) rectangle (21.25, 0.62);
   \draw[priorcell] (0.25, 0.14) rectangle (0.85, 0.48);
@@ -185,25 +180,21 @@ Until now, uniform bounds toward these conjectures stopped at dimension $N = 1$ 
   \node[anchor=west, font=\footnotesize, text=black!85] at (17.22, 0.31) {\textbf{Open} (arbitrary $f$)};
 \end{scope}
 
-% ===== BOTTOM PANEL: AFTER THIS PAPER (Theorems 1.1--1.4) =====
 \begin{scope}[yshift=0.00cm]
   \draw[green!35!black, rounded corners=4pt, fill=white, line width=0.85pt] (-0.35, -0.22) rectangle (21.25, 5.90);
   \fill[green!12!white, rounded corners=2.5pt] (-0.15, 5.22) rectangle (21.05, 5.74);
   \node[anchor=west, font=\bfseries\small, text=green!25!black] at (0.08, 5.48)
     {(b) AFTER THIS PAPER (Theorems~\ref{thm:nondensity}--\ref{thm:plane}): Effective bounds for arbitrary varying $f \in \End_d^N$, $[K:\QQ] \le D$};
 
-  % Identical column headers
   \node[font=\footnotesize\bfseries, text=black!85] at (6.65, 4.94) {$N = 1$ ($\PP^1$)};
   \node[font=\footnotesize\bfseries, text=black!85] at (10.77, 4.94) {$N = 2$ ($\PP^2$, plane)};
   \node[font=\footnotesize\bfseries, text=black!85] at (14.89, 4.94) {$N = 3$ ($\PP^3$)};
   \node[font=\footnotesize\bfseries, text=black!85] at (19.01, 4.94) {$N \ge 4$ ($\PP^N$)};
 
-  % Identical row labels
   \node[rowlbl] at (4.45, 3.95) {\textbf{Dynamical Lang}\\Zariski-dense ($\hh_f > c'M$)};
   \node[rowlbl] at (4.45, 2.35) {\textbf{Small-Height Non-Density}\\trapped in $W \subsetneq \PP^N$};
   \node[rowlbl] at (4.45, 0.75) {\textbf{Morton--Silverman}\\$\#\PrePer(f,\PP^N(K)) \le B$};
 
-  % Row 1 (y = 3.24..4.66): N=1 prior pale green; N>=2 DARK GREEN newly proved
   \draw[priorcell] (4.70, 3.24) rectangle (8.60, 4.66);
   \node[align=center, font=\scriptsize, text=green!25!black] at (6.65, 3.95) {\textbf{PROVED (prior)}\\\cite{Loo21,WP26}; Thm.~\ref{thm:lang}};
   \foreach \xleft/\xc in {8.82/10.77, 12.94/14.89, 17.06/19.01} {
@@ -211,7 +202,6 @@ Until now, uniform bounds toward these conjectures stopped at dimension $N = 1$ 
     \node[align=center, font=\scriptsize, text=white] at (\xc, 3.95) {\textbf{PROVED} (Thm.~\ref*{thm:lang}(2))\\$\hh_f(P) > c'\,M(f,K(P))$};
   }
 
-  % Row 2 (y = 1.64..3.06): N=1 prior pale green; N>=2 DARK GREEN newly proved
   \draw[priorcell] (4.70, 1.64) rectangle (8.60, 3.06);
   \node[align=center, font=\scriptsize, text=green!25!black] at (6.65, 2.35) {\textbf{PROVED (prior)}\\\cite{Loo21,WP26}; Thm.~\ref{thm:nondensity}};
   \foreach \xleft/\xc/\dimlbl in {8.82/10.77/2, 12.94/14.89/3, 17.06/19.01/N} {
@@ -219,15 +209,12 @@ Until now, uniform bounds toward these conjectures stopped at dimension $N = 1$ 
     \node[align=center, font=\scriptsize, text=white] at (\xc, 2.35) {\textbf{PROVED} (Thms.~\ref*{thm:nondensity}--\ref*{thm:lang})\\$W \subsetneq \PP^{\dimlbl}$, $\deg W \le b_*$};
   }
 
-  % Row 3 (y = 0.04..1.46): N=1 prior pale green; N=2 DARK GREEN + STAR; N>=3 cleanly split dark green over light grey
   \draw[priorcell] (4.70, 0.04) rectangle (8.60, 1.46);
   \node[align=center, font=\scriptsize, text=green!25!black] at (6.65, 0.75) {\textbf{PROVED (prior)}\\\cite{Loo21,WP26}; Cor.~\ref{cor:torsion}};
 
-  % N=2 flagship box with crisp star badge
   \draw[newcell, line width=1.60pt] (8.82, 0.04) rectangle (12.72, 1.46);
   \node[align=center, font=\scriptsize, text=white] at (10.77, 0.75) {\textbf{$\star$ PROVED} (Thm.~\ref*{thm:plane})\\Full $\PP^2$ bound $B_{\plane}(d,D)$\\(effective, Merel-free)};
 
-  % N=3 and N>=4: cleanly split cell clipped to exact rounded border
   \foreach \xleft/\xc/\openlbl in {12.94/14.89/{OPEN: $\dim V = 2$ (OQ~\ref*{oq:higher-dim})}, 17.06/19.01/{OPEN: $2 \le \dim V \le N{-}1$}} {
     \begin{scope}
       \clip[rounded corners=3pt] (\xleft, 0.04) rectangle (\xleft+3.90, 1.46);
@@ -1468,7 +1455,7 @@ where $\Gamma_g \subset V \times V$ is the graph of $g$, $h_{\mathrm{Chow}}$ den
 
 \section*{Acknowledgments}
 
-This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result and claim in this paper and assumes full responsibility for its correctness.
+This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini.
 
 \appendix
 
