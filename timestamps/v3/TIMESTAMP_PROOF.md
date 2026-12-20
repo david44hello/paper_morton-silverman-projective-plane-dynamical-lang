@@ -9,7 +9,7 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 - **Proof Package Generated:** `2026-12-20 12:55:59 UTC`
 - **Manifest (`SHA256SUMS.txt`) SHA-256:** `6fb88c82668f29230587d0a96c5d0aaa2dd7ab61796fe579f1344e8ce61ace54`
 - **RFC 3161 Trusted Timestamp (Instant UTC):** **VERIFIED — 2026-12-20 12:55:57 UTC** (signed by DigiCert, serial `0x64E4FB331510B7545EE86418EAB5CE69`; verified locally with OpenSSL against system CA root bundle)
-- **OpenTimestamps (Bitcoin Blockchain):** **Pending Bitcoin confirmation — submitted 2026-12-20 12:55 UTC** (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- **OpenTimestamps (Bitcoin Blockchain):** **Confirmed in Bitcoin block #980929 at 2026-12-20 13:23:47 UTC** (block hash `000000000000000000008bdca0d66b669933484662b6860d5a8ac99157839818`; cryptographically verified merkle root)
 
 ## Certified Files & Exact SHA-256 Fingerprints
 | File | Size (bytes) | SHA-256 |
@@ -20,8 +20,8 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 ## Cryptographic Proof Files in This Folder
 - **RFC 3161 (`.tsr`):** `SHA256SUMS.txt.tsr` certifies `SHA256SUMS.txt` (SHA-256 `6fb88c82668f29230587d0a96c5d0aaa2dd7ab61796fe579f1344e8ce61ace54`) at **`2026-12-20 12:55:57 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
 - **RFC 3161 (`.tsr`):** `morton_silverman_projective_plane_dynamical_lang_v3.pdf.tsr` certifies `morton_silverman_projective_plane_dynamical_lang_v3.pdf` (SHA-256 `0f8b1e1a5701638becadf2d835b980abd22c9b71a001b85c2afc32058d79f4eb`) at **`2026-12-20 12:55:57 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
-- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `6fb88c82668f29230587d0a96c5d0aaa2dd7ab61796fe579f1344e8ce61ace54`) — **Pending Bitcoin confirmation — submitted 2026-12-20 12:55 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
-- **OpenTimestamps (`.ots`):** `morton_silverman_projective_plane_dynamical_lang_v3.pdf.ots` certifies `morton_silverman_projective_plane_dynamical_lang_v3.pdf` (SHA-256 `0f8b1e1a5701638becadf2d835b980abd22c9b71a001b85c2afc32058d79f4eb`) — **Pending Bitcoin confirmation — submitted 2026-12-20 12:55 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
+- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `6fb88c82668f29230587d0a96c5d0aaa2dd7ab61796fe579f1344e8ce61ace54`) — **Confirmed in Bitcoin block #980929 at `2026-12-20 13:23:47 UTC`** (block `000000000000000000008bdca0d66b669933484662b6860d5a8ac99157839818`).
+- **OpenTimestamps (`.ots`):** `morton_silverman_projective_plane_dynamical_lang_v3.pdf.ots` certifies `morton_silverman_projective_plane_dynamical_lang_v3.pdf` (SHA-256 `0f8b1e1a5701638becadf2d835b980abd22c9b71a001b85c2afc32058d79f4eb`) — **Confirmed in Bitcoin block #980929 at `2026-12-20 13:23:47 UTC`** (block `000000000000000000008bdca0d66b669933484662b6860d5a8ac99157839818`).
 
 ## Public Links & Third-Party Web Archives
 - **Zenodo:** https://doi.org/10.5281/zenodo.25450857
