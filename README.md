@@ -1,23 +1,28 @@
 # The Morton–Silverman (1994) Conjecture Holds on the Projective Plane; Zariski-Dense Orbits Obey Dynamical Lang
 
 **Author:** Dave Goel (ORCID: [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v3` (First version: December 13, 2026; This version: December 20, 2026 UTC; mathematics unchanged since `v2`, Palomar registry link added)
-**Preprint:** [Zenodo DOI 10.5281/zenodo.25156015](https://doi.org/10.5281/zenodo.25156015) ([v2: 10.5281/zenodo.25344981](https://doi.org/10.5281/zenodo.25344981)) | [Hexagon 2612.01690](https://hexagonmath.org/2612.01690)
+**Version:** v4  
+**Permanent record:** https://mathpreprints.org/WFNNB.YLHMH  
+**Preprint (Zenodo, v4):** https://doi.org/10.5281/zenodo.25561199  
+**Zenodo (all versions):** https://doi.org/10.5281/zenodo.25156015  
+**Hexagon:** https://hexagonmath.org/2612.01690  
 
 ## Summary
 
-We prove the Morton–Silverman (1994) uniform boundedness conjecture effectively for arbitrary degree-d (d >= 2) endomorphisms of the projective plane P^2 over number fields of bounded degree [K:Q] <= D, building on the effective bounded-degree form of Vojta's conjecture of OpenAI (2026). More generally, for fixed map degree d >= 2 and bounded number-field degree D >= 1 across every dimension N >= 1, we establish effective uniform dynamical non-density for arbitrary endomorphisms of P^N—with no polynomial, split, or triangular restriction—and deduce Silverman's uniform dynamical Lang conjecture for all Zariski-dense orbits in every dimension, together with uniform preperiodic boundedness outside bounded-depth preimages of higher-dimensional periodic cycles. On P^2, genus-1 periodic curves reduce directly to our one-dimensional bound via degree-4 Lattes quotients, keeping the proof self-contained and effective without invoking Merel's uniform torsion theorem. The proof combines Ding-properness on (P^N, omega_FS) modulo PGL_{N+1}(C) with an SL_{N+1}-invariant bracket integral, a vertical log-discrepancy inequality, and a finite algebraic certificate search. Key deductions and supporting results are verified in Lean.
+We prove the Morton–Silverman (1994) uniform boundedness conjecture effectively for arbitrary degree-d (d >= 2) endomorphisms of the projective plane P^2 over number fields of bounded degree [K:Q] <= D, building on the effective bounded-degree form of Vojta's conjecture of OpenAI (2026). More generally, for fixed map degree d >= 2 and bounded number-field degree D >= 1 across every dimension N >= 1, we establish effective uniform dynamical non-density for arbitrary endomorphisms of P^N—with no polynomial, split, or triangular restriction—and deduce Silverman's uniform dynamical Lang conjecture for all Zariski-dense orbits in every dimension, together with uniform preperiodic boundedness outside bounded-depth preimages of higher-dimensional periodic cycles. On P^2, genus-1 periodic curves reduce directly to our one-dimensional bound via degree-4 Lattes quotients, keeping the proof self-contained and effective without invoking Merel's uniform torsion theorem. The proof combines Ding-properness on (P^N, omega_FS) modulo PGL_{N+1}(C) with an SL_{N+1}-invariant bracket integral, a vertical log-discrepancy inequality, and a finite algebraic certificate search.
 
 ## Repository Contents
 
-- `paper/morton_silverman_projective_plane_dynamical_lang_v3.pdf` — Manuscript (`v3`, 32 pages; MD5 `592d01415a965f28fc703f6bb2bd19c9`)
-- `paper/morton_silverman_projective_plane_dynamical_lang_v3.tex` — Public LaTeX source (MD5 `89fd99816949b03d8d2ea3ee992e0d1e`)
-- `CITATION.cff` — Machine-readable citation metadata
-- `SHA256SUMS` — SHA-256 checksums for tracked files on `main`
+- `paper/morton_silverman_projective_plane_dynamical_lang_v4.pdf` — Manuscript (`v4`, 32 pages).
+- `paper/morton_silverman_projective_plane_dynamical_lang_v4.tex` — Standalone public LaTeX source (`v4`).
+- `CITATION.cff` — Machine-readable citation metadata.
+- `SHA256SUMS` — SHA-256 checksums for tracked files on `main`.
+- Tagged Lean 4 companion: [`tree/v2.01/lean`](https://github.com/david44hello/paper_morton-silverman-projective-plane-dynamical-lang/tree/v2.01/lean) (Apache License 2.0).
+- Earlier releases: tags [`v1.04`](https://github.com/david44hello/paper_morton-silverman-projective-plane-dynamical-lang/tree/v1.04) and [`v3`](https://github.com/david44hello/paper_morton-silverman-projective-plane-dynamical-lang/tree/v3).
 
-## Formal Verification Companion
+## Lean 4 Verification
 
-Key deductions and supporting results are formalized in Lean 4 at the tagged companion [`tree/v2.01/lean`](https://github.com/david44hello/paper_morton-silverman-projective-plane-dynamical-lang/tree/v2.01/lean) (Apache-2.0). The single theorem compared with `lake comparator` using `nanoda 0.4.32` and registered on Palomar at [`PALOMAR-2026-12-18-000020`](https://palomar-registry.org/entry?id=PALOMAR-2026-12-18-000020&version=1) (December 18, 2026) covers only the pullback-ideal stabilization and conditional height theorem; supporting declarations at `v2.01` remain separate from that single registered comparison.
+Lean 4 source: https://github.com/david44hello/paper_morton-silverman-projective-plane-dynamical-lang/tree/v2.01/lean (checked with `lake comparator` using `nanoda` 0.4.32; registered on Palomar at https://palomar-registry.org/entry?id=PALOMAR-2026-12-18-000020&version=1 ). 0 of 1 checked statement is proved unconditionally, and 1 (uniform pullback-ideal stabilization and the conditional Dynamical Lang invariant-locus and canonical-height lower-bound implication of Theorem 1.2 part 2 (whose pullback-ideal stabilization, finite degree-B orbit test, and Call–Silverman canonical-height convergence clauses are proved unconditionally)) is proved from the bounded-degree hypersurface containment of Theorem 1.1 for a fixed infinite field K with admissible absolute values and endomorphism f, together with a scalar moduli-height inequality H <= C M representing Lemma 2.1, passed as theorem inputs (not formalized in Lean, and not custom Lean axioms) (26 separate supporting declarations at tag v2.01 are outside this single checked comparison). Theorems 1.1, 1.3, and 1.4, Corollary 1.5, the reduced-subscheme and uniform-constant conclusions of Theorem 1.2, the Kähler-analytic estimates of Section 3, the log-resolution and Vojta inputs of Section 4, and the effective Northcott estimates of Appendix A are not formalized as stated.
 
 ## Rights
 
